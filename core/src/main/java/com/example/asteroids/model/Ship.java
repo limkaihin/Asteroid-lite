@@ -13,12 +13,16 @@ public class Ship {
     public float maxSpeed = 420f;
     public float angularSpeedDeg = 180f;
 
-    public void thrust(float dt) {
-        float rad = angleDeg * MathUtils.degRad;
-        float ax = MathUtils.cos(rad) * thrustPower;
-        float ay = MathUtils.sin(rad) * thrustPower;
-        vel.x += ax * dt;
-        vel.y += ay * dt;
-        if (vel.len2() > maxSpeed * maxSpeed) vel.setLength(maxSpeed);
-    }
+    public void thrust(float dt, float direction) {
+    // direction: +1 forward, -1 backward
+    float rad = angleDeg * com.badlogic.gdx.math.MathUtils.degRad;
+    float ax = com.badlogic.gdx.math.MathUtils.cos(rad) * thrustPower * direction;
+    float ay = com.badlogic.gdx.math.MathUtils.sin(rad) * thrustPower * direction;
+
+    vel.x += ax * dt;
+    vel.y += ay * dt;
+
+    if (vel.len2() > maxSpeed * maxSpeed) vel.setLength(maxSpeed);
+}
+
 }

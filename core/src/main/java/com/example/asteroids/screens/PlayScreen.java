@@ -109,13 +109,21 @@ public class PlayScreen extends ScreenAdapter {
             return;
         }
 
-        if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) ship.angleDeg += ship.angularSpeedDeg * dt;
-        if (Gdx.input.isKeyPressed(Input.Keys.RIGHT)) ship.angleDeg -= ship.angularSpeedDeg * dt;
-        ship.angleDeg = (ship.angleDeg % 360f + 360f) % 360f;
+        // rotate: arrows OR A/D
+        if (Gdx.input.isKeyPressed(Input.Keys.LEFT) || Gdx.input.isKeyPressed(Input.Keys.A))
+            ship.angleDeg += ship.angularSpeedDeg * dt;
 
-        if (Gdx.input.isKeyPressed(Input.Keys.UP)) {
-            ship.thrust(dt);
-        }
+        if (Gdx.input.isKeyPressed(Input.Keys.RIGHT) || Gdx.input.isKeyPressed(Input.Keys.D))
+            ship.angleDeg -= ship.angularSpeedDeg * dt;
+
+        // thrust forward: Up OR W
+        if (Gdx.input.isKeyPressed(Input.Keys.UP) || Gdx.input.isKeyPressed(Input.Keys.W))
+            ship.thrust(dt, +1f);
+
+        // thrust backward: Down OR S
+        if (Gdx.input.isKeyPressed(Input.Keys.DOWN) || Gdx.input.isKeyPressed(Input.Keys.S))
+            ship.thrust(dt, -1f);
+
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.N)) {
             for (int i = 0; i < 40; i++) spawnAsteroidRandom(32f);
